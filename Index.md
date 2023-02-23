@@ -330,9 +330,37 @@ function setDispencerClass(drink) {
 
 #### server-side
 
-```js
+Voor de server-side heb ik met behulp van Node en Express de squads proberen in te laden.
 
+```js
+// Haalt de API gegevens op uit de bovenste laag: de root.
+const url = "https://whois.fdnd.nl/api/v1/";
 ```
+
+Ook hebben we voor gezorgd dat de squad-members alfabetisch gesorteerd worden op achternaam.
+Dat wordt met onderstaande code geregeld:
+
+```js
+  // Filter uit de squads
+  squads = squads.filter((item) =>
+    item.slug.startsWith("squa")
+  );
+
+  if (!id) id = squads[2].id;
+  if (!direction) direction = "ASC";
+  await getSquad({
+    id,
+    orderBy: "surname",
+    direction,
+  }).then((response) => (squad = response));
+
+  response.render("index", {
+    squads,
+    squad,
+    members: squad.members,
+  });
+});
+``` 
 
 ## Integreren
 

@@ -5,8 +5,6 @@ Deze leertaak begonnen we in groepen van vier mensen en startten we met het brai
 <img width="492" alt="Schermafbeelding 2023-02-16 om 15 26 02" src="https://user-images.githubusercontent.com/89298385/219393805-869e1722-8893-4a94-867b-4b11f9b7583c.png">
 <img width="453" alt="Schermafbeelding 2023-02-16 om 15 26 11" src="https://user-images.githubusercontent.com/89298385/219394064-24791b47-d2f7-4f54-a2c1-2181c2151ba4.png">
 
-
-
 ## Ontwerpen
 
 Na het brainstormen maakte ik diverse schetsen voor de interface waarin de data in een omgeving kan worden gepresenteerd. Ik had meerdere manier geschetst en koos hieruit een categorie: koffie, thee en water. Welke drank wordt er op school het liefst door studenten genuttigd? Hierbij kunnen studenten worden geclassificeerd doormiddel van data. 
@@ -20,6 +18,7 @@ Naast het schetsen maakte ik ook een figma ontwerp waarmee ik het interface in g
 
 ## Bouwen
 
+Voor het bouwen heb ik gekozen voor het koffiezetapparaat waarop gedrukt kan worden en er een geluidseffect vanaf komt. Deze zijn zowel extern als lokaal gekoppeld en worden uitgevoerd met behulp van de client-side Javascript. 
 
 
 `npm init` `npm install` `npm start` 

@@ -20,9 +20,108 @@ Naast het schetsen maakte ik ook een figma ontwerp waarmee ik het interface in g
 
 Voor het bouwen heb ik gekozen voor het koffiezetapparaat waarop gedrukt kan worden en er een geluidseffect vanaf komt. Deze zijn zowel extern als lokaal gekoppeld en worden uitgevoerd met behulp van de client-side Javascript. 
 
+### html
 
+De html is in dit project geïntegreerd in ejs waarmee broncode binnen een ejs bestand kan worden gebouwd en in het hoofdbestand een link kan worden geschreven om herhaling te voorkomen.
 
+Zo ziet bijvoorbeeld het index bestand uit.
+```ejs
+<%- include('./partials/head.ejs') %>
 
+<body>
+    <%- include('./partials/nav.ejs') %>
+<main>
+    <section>
+        <%- include('./partials/page-title.ejs') %>
+
+        <%- include('./partials/coffee-machine.ejs') %>
+    </section>
+    <section>
+        <%- include('./partials/squad-members.ejs') %>
+    </section>
+</main>
+
+<%- include('./partials/foot.ejs') %>
+```
+Het bestand bevat op deze manier veel koppelingen, maar de html ziet er binnen deze links hetzelfde eruit als bij normale html-bestanden.
+
+Zo is bijvoorbeeld de `head` sectie en de opmaak voor het koffiezetapparaat eruit:
+
+```ejs
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= squad.name %> · Overzichtspagina</title>
+    <link rel="stylesheet" href="./styles/main.css">
+    <link rel="icon" type="image/png" href="https://itchy-pig-petticoat.cyclic.app/images/2020-Espant-logo-vignet-wit-256x256.png">
+    <script type="module" src="./scripts/script.js" defer></script>
+</head>
+```
+
+```ejs
+<div class="coffee-machine">
+            <div class="body">
+                <div class="module">
+                    <div class="display">
+                        <ul>
+                            <li>
+                                <button a id="coffeeEvent">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="18" fill=""><path fill="" fill-rule="evenodd" d="M9.018.602A5.176 5.176 0 0 0 6.612 0C2.96 0 0 3.947 0 8.816c0 2.904 1.053 5.48 2.677 7.086 2.356-1.13 3.685-3.85 2.906-6.52A7.722 7.722 0 0 1 9.018.602Zm-4.311 16.66a5.102 5.102 0 0 0 1.905.37c3.652 0 6.613-3.947 6.613-8.816 0-2.682-.9-5.085-2.317-6.702a5.517 5.517 0 0 0-3.209 6.65c.965 3.308-.382 6.672-2.992 8.497Z" clip-rule="evenodd"/></svg>
+                                    Koffie
+                                </button>
+                            </li>
+                            <li>
+                                <button id="teaEvent">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill=""><path fill="" fill-rule="evenodd" d="M17.584 14.886c-.28-2.879-1.23-7.367-4.318-10.456C8.386-.45.012.012.012.012S-.45 8.386 4.43 13.266c3.489 3.489 8.763 4.247 11.487 4.396-1.427-4.641-8.57-11.784-8.57-11.784 2.847.533 7.761 4.945 10.237 9.008Z" clip-rule="evenodd"/></svg>
+                                    Thee
+                                </button>
+                            </li>
+                            <li>
+                                <button  id="waterEvent">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="18" fill=""><path stroke="" stroke-width="2" d="M11 12a5 5 0 0 1-10 0c0-1.765.916-4.596 2.144-7.053.606-1.21 1.257-2.268 1.853-3.006.3-.37.561-.631.773-.79.118-.09.194-.127.23-.142.036.015.112.052.23.141.212.16.474.42.773.79.596.739 1.247 1.796 1.853 3.007C10.084 7.404 11 10.235 11 12Z"/></svg>
+                                    Water
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="dispenser">
+                    <div class="left-dispenser">
+                        <div class="left-dispenser-output"></div>
+                    </div>
+                    <div class="right-dispenser">
+                        <div class="right-dispenser-output"></div>              
+                    </div>
+                </div>
+                <div class="mugholder">
+                    <div class="mug">
+                        <div class="mugear">
+                        </div>
+                    </div>
+                    <div class="mugplatform">
+                </div>
+            </div>
+        </div>
+        <p>Tip: zet je geluid aan.
+            <svg xmlns="http://www.w3.org/2000/svg" width="23" height="16" fill="none"><path fill="" fill-rule="evenodd" d="M6.16 12.134a1 1 0 0 0-.5-.134H1a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4.66a1 1 0 0 0 .5-.134l4.581-2.645a1 1 0 0 1 1.5.866v11.826a1 1 0 0 1-1.5.866l-4.58-2.645ZM17.932.242a.828.828 0 0 1 1.17 0c4.285 4.285 4.285 11.231 0 15.516a.828.828 0 1 1-1.17-1.17 9.316 9.316 0 0 0 0-13.175.828.828 0 0 1 0-1.17ZM13.242 4.104a.828.828 0 0 1 1.17 0 5.51 5.51 0 0 1 0 7.792.828.828 0 1 1-1.17-1.17 3.854 3.854 0 0 0 0-5.451.828.828 0 0 1 0-1.17Z" clip-rule="evenodd"/><path fill="#647FB3" fill-rule="evenodd" d="M15.242 1.898a.828.828 0 0 1 1.17 0 8.63 8.63 0 0 1 0 12.204.828.828 0 1 1-1.17-1.17 6.975 6.975 0 0 0 0-9.864.828.828 0 0 1 0-1.17Z" clip-rule="evenodd"/></svg>     
+        </p>  
+        </div>
+```
+
+### css
+
+```css
+
+```
+
+### javascript
+
+```js
+
+```
 
 ## Integreren
 

@@ -21,10 +21,12 @@ Naast het schetsen maakte ik ook een figma ontwerp waarmee ik het interface in g
 Voor het bouwen heb ik gekozen voor het koffiezetapparaat waarop gedrukt kan worden en er een geluidseffect vanaf komt. Deze zijn zowel extern als lokaal gekoppeld en worden uitgevoerd met behulp van de client-side Javascript. 
 
 
-`npm init` `npm install` `npm start` 
+
 
 
 ## Integreren
+
+Om een voorvertoning te krijgen heb ik in de terminal van Visual Studio Code met diverse commando's gewerkt. Om te beginnen en Node te initialiseren gebruikte ik `npm init`. Npm staat voor Node Package Manager omdat Node zelf een mastodon van een mappenstructuur is. Enfin, om te starten gebruikte ik `npm install`. Zodra ik een object had ontwikkelt gebruikte ik `npm start` om mijn resultaat in de browser te kunnen weergeven. Uit dit commando kreeg ik een link genaamd: localhost met een vier cijferige code waarop ik mijn product kon zien.
 
 Voor het integeren maakte ik net als bij het visitekaartje gebruik van de app cyclic om mijn overzichtspagina live te zetten. 
 Binnen dit platform koppelde ik mijn repository aan een nieuwe willekeurige URL namelijk:

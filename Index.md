@@ -34,4 +34,23 @@ Binnen dit platform koppelde ik mijn repository aan een nieuwe willekeurige URL 
 
 ## Testen
 
+Tijdens het testen heb ik getest op performance en accessibility.
+
+### Performance
+Omdat er veel gebruik is gemaakt van Javascript zou de kans bestaan dat het consequenties kunnen hebben op de performance van de browser van gebruikers en uiteindelijk het apparaat waarop de website gepresenteerd word. Uit een Lighthouse analyse bleek dit gelukkig niet het geval en werd het beloont met een score van 100. 
+
+![Schermafbeelding 2023-02-23 om 14 11 52](https://user-images.githubusercontent.com/89298385/220917099-439c7f23-2f96-4b8a-a0c1-e427d9de46cc.png)
+
+![Schermafbeelding 2023-02-23 om 14 12 16](https://user-images.githubusercontent.com/89298385/220917102-c0abc9ee-fbbf-4539-94ce-5c8a1e91e690.png)
+
+### Accessibility
+Tevens testte ik op toegankelijkheid. Hoe toegankelijk is mijn overzichtssite? Naast het toepassen van eigen focus states liet ik mijn site voorschotelen aan de Lighthouse tool van Google. Daaruit kwam een score van 97. Vrijwel uitstekend op een fout na. De contrast verhouding van de lijst elementen waarop studenten te zien zijn voldoet niet aan de richtlijnen waar de kaarten binnenkomen. Dat klopt absoluut vanwege het feit dat ze van een opacity 0 naar 1 gaan, maar zodra ze binnen zijn en hun transparantie weg is voldoen ze uiteindelijk daar wel aan.
+
 ![Schermafbeelding 2023-02-16 om 15 11 56](https://user-images.githubusercontent.com/89298385/219393217-9f4097a6-c1fc-47d2-92bf-a7ffe691da86.png)
+
+Tot slot heb ik mij gefocust op de kleurcontrasten van titels en teksten. Ik wilde dat deze teksten voldoen aan de WCAG AAA richtlijn. Een contrast verhouding van 7:1 moest van mij minimaal. Op de onderstaande afbeeldingen van het programma Colour Contrast Analyser is goed weergegeven dat de kleuren daaraan voldoen. 
+
+![Schermafbeelding 2023-02-23 om 14 23 20](https://user-images.githubusercontent.com/89298385/220919724-074277c2-483f-4dee-8721-3de972db6d72.png)
+
+![Schermafbeelding 2023-02-23 om 14 23 30](https://user-images.githubusercontent.com/89298385/220919731-513f4180-8797-4bb7-aa00-a8f71028f85d.png)
+

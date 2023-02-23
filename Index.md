@@ -113,11 +113,222 @@ Zo is bijvoorbeeld de `head` sectie en de opmaak voor het koffiezetapparaat erui
 
 ### css
 
+Voor de CSS heb ik gebruik gemaakt van o.a. custom-properties, animaties & media-queries
+
+custom-properties
 ```css
+:root {
+    /* Animations */
+    --a-quick: 0.2s;
+    --a-default: 0.3s;
+    --a-medium: 0.6s;
+
+    /* Colors */
+    --c-default: #fafafa;
+    --c-invert: #121212;
+    --c-primary-0: #f0f2f4;
+    --c-primary-25: #9bb3df;
+    --c-primary-50: #647fb3;
+    --c-primary-75: #294d90;
+    --c-primary-100: #2e3f5f;
+    --c-secundary-0: #e17878;
+    --c-secundary-50: #bf3c3c;
+    --c-secundary-100: #8b5a5a;
+    --c-tertiary-50: #7d593b;
+    --c-tea: #e7e2596a;
+    --c-water: #82c0db;
+
+    /* Layout */
+    --w-dix: 10vw;
+    --w-quarter: 25vw;
+    --w-third: 33vw;
+    --w-half: 50vw;
+    --w-full: 100vw;
+    --h-full: 100vh;
+
+    /* Units */
+    --u-nano: 0.1em;
+    --u-micro: 0.25em;
+    --u-small: 0.375em;
+    --u-medium: 0.5em;
+    --u-default: 1em;
+    --u-large: 2em;
+    --u-round: 50%;
+}
+```
+
+animaties
+```css
+@keyframes liquid {
+  0% {
+    height: 0em;
+  }
+
+  2% {
+    height: 1em;
+  }
+
+  98% {
+    height: 1em;
+  }
+
+  100% {
+    height: 0em;
+  }
+}
+```
+
+layout
+```css
+/* Media queries for height */
+@media (min-height: 10em) {
+  section:first-child {
+    min-height: 40em;
+  }
+
+  .coffee-machine {
+    top: var(--u-large);
+    bottom: unset;
+  }
+}
+
+@media (min-height: 40em) {
+  .coffee-machine {
+    top: unset;
+    bottom: 10vh;
+  }
+}
+
+@media (min-height: 48em) {
+  section:first-child {
+    height: 70vh;
+  }
+
+  .coffee-machine {
+    top: unset;
+  }
+}
+
+@media (min-height: 65em) {
+  section:first-child {
+    height: 70vh;
+  }
+}
+
+/* Media queries for width */
+@media (min-width: 48em) {
+  body {
+    overflow-y: auto;
+  }
+
+  h1 {
+    display: block;
+  }
+
+  section:first-child h2 {
+    display: block;
+  }
+
+  .coffee-machine {
+    height: fit-content;
+    left: 75%;
+    transform: translate(-75%);
+    bottom: unset;
+    top: 4em;
+  }
+
+  .squad-members ul {
+    width: 66vw;
+    position: relative;
+  }
+}
 
 ```
 
 ### javascript
+
+#### client-side
+Bij de javascript aan de client-side heb ik de instellingen gemaakt die de animaties activeert van het koffiezetapparaat. 
+
+Inladen van de geluidseffecten
+```js
+const coffeeAudio = [
+  new Audio(
+    "https://nichtrijder.pepijnblom.com/sounds/krijg%20nou%20een%20bakkie%20pleur.mp3"
+  ),
+  new Audio("./assets/audio/de-eerste-indruk-is-romig.mp3"),
+];
+const teaAudio = new Audio("./assets/audio/cup-of-tea.m4a");
+const waterAudio = new Audio("./assets/audio/water.m4a");
+
+const liquid = document.querySelector(".liquid");
+const dispenser = [
+  ".left-dispenser-output",
+  ".right-dispenser-output",
+];
+```
+
+Het klik event en de willekeurige keuze welk koffie geluidsfragment er afgespeeld mag worden dankzij de `Math.random` methode.
+```js
+addEventListener("click", (event) => {
+  const { target } = event;
+
+  if (!target.matches("button")) return;
+
+  switch (target.id) {
+    case "coffeeEvent":
+      playCoffee();
+      break;
+    case "teaEvent":
+      playTea();
+      break;
+    case "waterEvent":
+      playWater();
+      break;
+
+    default:
+      break;
+  }
+});
+
+function playCoffee() {
+  const randomIndex = Math.floor(
+    Math.random() * coffeeAudio.length
+  );
+  const randomAudio = coffeeAudio[randomIndex];
+  randomAudio.play();
+  setDispencerClass("coffee");
+}
+
+function playTea() {
+  teaAudio.play();
+  setDispencerClass("tea");
+}
+
+function playWater() {
+  waterAudio.play();
+  setDispencerClass("water");
+}
+```
+
+De uitvoer van de animatie die ook de functie regelt die de class weg haalt na een vertraging van 12 seconden.
+```js
+function setDispencerClass(drink) {
+  dispenser.forEach((dispenserSelector) => {
+    const dispenserElement = document.querySelector(
+      dispenserSelector
+    );
+    dispenserElement.classList.add("liquid", drink);
+    setTimeout(
+      () =>
+        dispenserElement.classList.remove("liquid", drink),
+      12000
+    );
+  });
+}
+```
+
+#### server-side
 
 ```js
 
